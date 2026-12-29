@@ -9,7 +9,7 @@
 
 Pass a role or job title to `scrape_jobs`. Use a separate query for each role you want to track.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-google-jobs) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/google-jobs-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-google-jobs) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/google-jobs-scraper.md)
 
 ## Choose a function
 
@@ -31,6 +31,42 @@ poetry run python run.py scrape_jobs '{"query": "QUERY", "location": "LOCATION"}
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+This JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_jobs`
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "query": {"type": "string"},
+    "location": {"type": "string"},
+    "search_date": {"type": "string"},
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "company": {"type": ["string", "null"]},
+          "location": {"type": ["string", "null"]},
+          "posted_date": {"type": ["string", "null"]},
+          "schedule_type": {"type": ["string", "null"]},
+          "salary_range": {"type": ["string", "null"]},
+          "description": {"type": ["string", "null"]},
+          "qualifications": {"type": "array", "items": {"type": "string"}},
+          "source_board": {"type": ["string", "null"]},
+          "application_url": {"type": ["string", "null"]},
+          "job_id": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
+```
 
 ## Source
 
